@@ -1,5 +1,6 @@
 import streamlit as st
 import pandas as pd
+import traceback
 
 from event_study.analyzer import EventStudyAnalyzer
 from config import DEFAULT_INDEX_MAP
@@ -49,17 +50,23 @@ if run_btn:
     if not symbol:
         st.error("请输入股票代码")
     else:
-        with st.spinner(f"正在对 {symbol} 进行事件研究分析..."):
-            result = analyzer.analyze(
-                symbol=symbol,
-                event_date=event_date.strftime("%Y-%m-%d"),
-                market_index=index_code,
-                estimation_window=(est_start, est_end),
-                event_window=(evt_start, evt_end),
-            )
+        with st.spinner(f"正在对 {symbol} 进行事件研究分析... 云端首次运行需下载数据，请耐心等待"):
+            try:
+                result = analyzer.analyze(
+                    symbol=symbol,
+                    event_date=event_date.strftime("%Y-%m-%d"),
+                    market_index=index_code,
+                    estimation_window=(est_start, est_end),
+                    event_window=(evt_start, evt_end),
+                )
+            except Exception as e:
+                st.error(f"分析出错: {str(e)}")
+                st.code(traceback.format_exc())
+                result = {"error": str(e)}
 
         if "error" in result:
-            st.error(result["error"])
+            st.error(f"分析失败: {result['error']}")
+            st.info("可能原因: (1) 云端数据接口首次连接需1-2分钟预热，请稍后重试 (2) 该股票/指数暂无数据 (3) 事件日附近交易日不足")
         else:
             col1, col2, col3, col4 = st.columns(4)
 
