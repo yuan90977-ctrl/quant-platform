@@ -1,3 +1,14 @@
+---
+title: Quant Platform
+emoji: 📊
+colorFrom: blue
+colorTo: green
+sdk: streamlit
+sdk_version: "1.57.0"
+app_file: app.py
+pinned: false
+---
+
 # 量化分析平台 - 完整搭建工作流
 
 ## 目录
