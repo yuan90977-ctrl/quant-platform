@@ -28,12 +28,12 @@ class SourceManager:
     CONFIG_FILE = os.path.join(BASE_DIR, "data", "source_config.json")
 
     DEFAULT_PRIORITY = {
-        "stock_daily": ["baostock", "akshare", "tushare", "efinance"],
-        "stock_list": ["baostock", "akshare", "tushare", "efinance"],
-        "financial": ["baostock", "akshare", "tushare"],
-        "macro": ["baostock", "akshare", "tushare"],
-        "fund": ["baostock", "efinance", "akshare"],
-        "index_daily": ["baostock", "akshare", "tushare"],
+        "stock_daily": ["akshare", "baostock", "tushare", "efinance"],
+        "stock_list": ["akshare", "baostock", "tushare", "efinance"],
+        "financial": ["akshare", "baostock", "tushare"],
+        "macro": ["akshare", "baostock", "tushare"],
+        "fund": ["efinance", "akshare", "baostock"],
+        "index_daily": ["akshare", "baostock", "tushare"],
     }
 
     def __init__(self):
